@@ -1,0 +1,13 @@
+:root{--max-width:900px}
+body{font-family: Arial, sans-serif; padding:20px; background:#f6f7fb}
+.container{max-width:var(--max-width);margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.row{margin-bottom:12px;display:flex;flex-direction:column}
+label{font-weight:600;margin-bottom:6px}
+input,textarea,select{padding:8px;border:1px solid #ccc;border-radius:4px;font-size:14px}
+input.invalid, textarea.invalid, select.invalid{border-color:#e74c3c}
+small.error{color:#e74c3c;font-size:13px}
+#formMessages{margin-top:10px;font-weight:600}
+.inline label{margin-right:12px}
+.buttons{display:flex;gap:10px}
+@media(min-width:700px){ .row{flex-direction:row;align-items:center} .row label{width:180px;margin-bottom:0} .row input, .row select, .row textarea{flex:1} .buttons{justify-content:flex-end} }
+.success{color:green}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intelligent Registration System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: "Inter", sans-serif; background: #f2f4f7; padding: 40px 15px; display: flex; justify-content: center; align-items: flex-start; }
+        .card { width: 100%; max-width: 520px; background: #fff; padding: 32px; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 26px; font-weight: 600; text-align: center; margin-bottom: 20px; color: #1a1a1a; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-weight: 500; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccd1d7; border-radius: 8px; font-size: 14px; transition: all .2s; }
+        input:focus, select:focus, textarea:focus { border-color: #4a90e2; box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.25); outline: none; }
+        .radio-group { display: flex; gap: 15px; margin-top: 6px; }
+        small.error { color: #e74c3c; font-size: 13px; margin-top: 5px; display: block; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+        button { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; transition: .2s; }
+        #submitBtn { background: #4a90e2; color: white; } #submitBtn:disabled { background: #8fb9e8; cursor: not-allowed; }
+        #resetBtn { background: #e0e0e0; }
+        #formMessages { margin-top: 20px; font-weight: 600; text-align: center; }
+        .success { color: #2ecc71; }
+        meter { width: 100%; height: 8px; margin-top: 5px; }
+    </style>
+</head>
+
+<body>
+<div class="card">
+    <h1>Registration Form</h1>
+
+    <form id="regForm" novalidate>
+
+        <div class="field">
+            <label>First Name *</label>
+            <input id="firstName" name="firstName" />
+            <small id="err-firstName" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Last Name *</label>
+            <input id="lastName" name="lastName" />
+            <!-- FIXED id here -->
+            <small id="err-lastName" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Email *</label>
+            <input id="email" name="email" />
+            <small id="err-email" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Phone Number *</label>
+            <input id="phone" name="phone" placeholder="+91xxxxxxxxxx" />
+            <small id="err-phone" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Age</label>
+            <input id="age" name="age" type="number" />
+        </div>
+
+        <div class="field">
+            <label>Gender *</label>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male" /> Male</label>
+                <label><input type="radio" name="gender" value="Female" /> Female</label>
+                <label><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+            <small id="err-gender" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <textarea id="address" name="address"></textarea>
+        </div>
+
+        <div class="field">
+            <label>Country *</label>
+            <select id="country" name="country">
+                <option value="">Select Country</option>
+                <option value="IN" data-code="+91">India</option>
+                <option value="US" data-code="+1">United States</option>
+                <option value="GB" data-code="+44">United Kingdom</option>
+            </select>
+            <small id="err-country" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>State *</label>
+            <select id="state" name="state"></select>
+            <small id="err-state" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>City *</label>
+            <select id="city" name="city"></select>
+            <small id="err-city" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Password *</label>
+            <input id="password" name="password" type="password" />
+            <meter id="pwdStrength" min="0" max="4"></meter>
+            <small id="pwdText"></small>
+            <small id="err-password" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>Confirm Password *</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" />
+            <small id="err-confirmPassword" class="error"></small>
+        </div>
+
+        <div class="field">
+            <label>
+                <input id="terms" name="terms" type="checkbox" />
+                I accept Terms & Conditions *
+            </label>
+            <small id="err-terms" class="error"></small>
+        </div>
+
+        <div class="actions">
+            <button id="submitBtn" disabled>Submit</button>
+            <button id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <div id="formMessages"></div>
+    </form>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<!-- tiny debug helper: open DevTools and call window.debugValidation() to see what's blocking -->
+<script>
+    window.debugValidation = function(){
+      try {
+        if (typeof validateForm !== 'function') { console.warn('validateForm() not defined — app.js may not be loaded'); return; }
+        console.log('validateForm() ->', validateForm());
+        const errs = {};
+        document.querySelectorAll('small.error').forEach(el => { if (el.innerText.trim()) errs[el.id] = el.innerText.trim(); });
+        console.log('Errors on page:', errs);
+        return { valid: validateForm(), errors: errs };
+      } catch (e) {
+        console.error(e);
+      }
+    };
+</script>
+
+</body>
+</html>
